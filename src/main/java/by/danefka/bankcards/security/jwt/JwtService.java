@@ -50,7 +50,7 @@ public class JwtService {
 
     public String extractUsernameFromToken(String token) {
         return Jwts.parser()
-                .verifyWith(getKey())
+                .verifyWith(getSigningKey())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload()
@@ -60,7 +60,7 @@ public class JwtService {
     public boolean validateJwtToken(String token) {
         try {
             Jwts.parser()
-                    .verifyWith(getKey())
+                    .verifyWith(getSigningKey())
                     .build()
                     .parseSignedClaims(token);
 
@@ -90,7 +90,7 @@ public class JwtService {
                 .subject(username)
                 .issuedAt(now)
                 .expiration(expirationDate)
-                .signWith(getKey())
+                .signWith(getSigningKey())
                 .compact();
     }
 
@@ -102,11 +102,11 @@ public class JwtService {
                 .subject(username)
                 .issuedAt(now)
                 .expiration(expirationDate)
-                .signWith(getKey())
+                .signWith(getSigningKey())
                 .compact();
     }
 
-    private SecretKey getKey() {
+    private SecretKey getSigningKey() {
         byte[] bytes = Base64.getDecoder().decode(jwtProperties.getSecret());
         return Keys.hmacShaKeyFor(bytes);
     }

@@ -1,16 +1,15 @@
 package by.danefka.bankcards.dto.auth;
 
 import by.danefka.bankcards.entity.Role;
-import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Data
-@AllArgsConstructor
+@Builder
 public class RegisterResponse {
-
     private UUID id;
     private String username;
     private String name;

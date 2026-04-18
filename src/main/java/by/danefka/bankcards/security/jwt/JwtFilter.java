@@ -46,6 +46,11 @@ public class JwtFilter extends OncePerRequestFilter {
 
     private void authenticate(String token, HttpServletRequest request) {
 
+        if (!jwtService.validateJwtToken(token)) {
+            log.warn("Invalid JWT token");
+            return;
+        }
+
         String username = jwtService.extractUsernameFromToken(token);
 
         if (username == null) {
@@ -53,11 +58,6 @@ public class JwtFilter extends OncePerRequestFilter {
         }
 
         UserDetails user = userDetailsService.loadUserByUsername(username);
-
-        if (!jwtService.validateJwtToken(token)) {
-            log.warn("Invalid JWT token");
-            return;
-        }
 
         UsernamePasswordAuthenticationToken authentication =
                 new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());

@@ -18,8 +18,9 @@ spring:
     enabled: true
 
 jwt:
-  secret: my-secret
-  expiration: 3600000
+  secret: 656859cd5ae5cb0a382f3c685ed65fb20b017195925e88ae09a81e323e2cf139
+  expiration-auth-token: ${JWT_EXPIRATION_AUTH_TOKEN:3600000}
+  expiration-refresh-token: ${JWT_EXPIRATION_REFRESH_TOKEN:86400000}
 
 server:
   port: 8080

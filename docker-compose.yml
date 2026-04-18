@@ -24,8 +24,6 @@ services:
       SPRING_DATASOURCE_PASSWORD: postgres
       SPRING_JPA_HIBERNATE_DDL_AUTO: validate
       SPRING_LIQUIBASE_CHANGE_LOG: classpath:db/migration/db.changelog-master.yaml
-      JWT_SECRET: your-very-strong-jwt-secret-key
-      CARD_ENCRYPTION_KEY: your-32-symbol-secret-key-123456
     ports:
       - "8080:8080"
 
