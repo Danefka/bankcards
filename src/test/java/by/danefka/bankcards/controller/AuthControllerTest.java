@@ -3,9 +3,6 @@ package by.danefka.bankcards.controller;
 import by.danefka.bankcards.dto.auth.LoginRequest;
 import by.danefka.bankcards.dto.auth.LoginResponse;
 import by.danefka.bankcards.dto.auth.RefreshRequest;
-import by.danefka.bankcards.dto.auth.RegisterRequest;
-import by.danefka.bankcards.dto.auth.RegisterResponse;
-import by.danefka.bankcards.entity.Role;
 import by.danefka.bankcards.service.AuthService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,9 +13,6 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
-
-import java.time.LocalDateTime;
-import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
@@ -45,56 +39,6 @@ class AuthControllerTest {
         mockMvc = MockMvcBuilders.standaloneSetup(authController)
                 .setValidator(validator)
                 .build();
-    }
-
-    @Test
-    @DisplayName("POST /auth/register should return 201 and response body")
-    void register_shouldReturnCreated() throws Exception {
-        RegisterRequest request = new RegisterRequest();
-        request.setUsername("danefka");
-        request.setPassword("123456");
-        request.setName("Daniil");
-        request.setSurname("Girshovich");
-
-        RegisterResponse response = RegisterResponse.builder()
-                .id(UUID.randomUUID())
-                .username("danefka")
-                .name("Daniil")
-                .surname("Girshovich")
-                .role(Role.ROLE_USER)
-                .enabled(true)
-                .createdAt(LocalDateTime.now())
-                .build();
-
-        when(authService.register(any(RegisterRequest.class))).thenReturn(response);
-
-        mockMvc.perform(post("/auth/register")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isCreated())
-                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
-                .andExpect(jsonPath("$.username").value("danefka"))
-                .andExpect(jsonPath("$.name").value("Daniil"))
-                .andExpect(jsonPath("$.surname").value("Girshovich"))
-                .andExpect(jsonPath("$.role").value("ROLE_USER"))
-                .andExpect(jsonPath("$.enabled").value(true))
-                .andExpect(jsonPath("$.id").exists())
-                .andExpect(jsonPath("$.createdAt").exists());
-    }
-
-    @Test
-    @DisplayName("POST /auth/register should return 400 when password is too short")
-    void register_shouldReturnBadRequest_whenPasswordTooShort() throws Exception {
-        RegisterRequest request = new RegisterRequest();
-        request.setUsername("danefka");
-        request.setPassword("123");
-        request.setName("Daniil");
-        request.setSurname("Girshovich");
-
-        mockMvc.perform(post("/auth/register")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isBadRequest());
     }
 
     @Test

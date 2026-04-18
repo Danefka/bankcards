@@ -1,5 +1,6 @@
 package by.danefka.bankcards.entity;
 
+import by.danefka.bankcards.entity.enums.Role;
 import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.security.core.GrantedAuthority;

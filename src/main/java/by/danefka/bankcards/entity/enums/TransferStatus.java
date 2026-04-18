@@ -1,4 +1,4 @@
-package by.danefka.bankcards.entity;
+package by.danefka.bankcards.entity.enums;
 
 public enum TransferStatus {
     SUCCESS,

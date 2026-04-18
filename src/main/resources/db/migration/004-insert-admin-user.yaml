@@ -1,0 +1,29 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-insert-admin-user
+      author: danefka
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          - sqlCheck:
+              expectedResult: "1"
+              sql: "select count(*) from users where username = 'danefka'"
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: danefka
+              - column:
+                  name: name
+                  value: Daniil
+              - column:
+                  name: surname
+                  value: Girsh
+              - column:
+                  name: password
+                  value: $2a$10$qJQmrqI.yTAYW7kH8.dEmeY39kZLkkElKskzCee6eWsB4YMQ.Yf32
+              - column:
+                  name: role
+                  value: ROLE_ADMIN

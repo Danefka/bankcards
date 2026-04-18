@@ -7,3 +7,6 @@ databaseChangeLog:
 
   - include:
       file: db/migration/003-create-transfers.yaml
+
+  - include:
+      file: db/migration/004-insert-admin-user.yaml

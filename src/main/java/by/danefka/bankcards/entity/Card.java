@@ -1,5 +1,6 @@
 package by.danefka.bankcards.entity;
 
+import by.danefka.bankcards.entity.enums.CardStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
