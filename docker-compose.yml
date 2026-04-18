@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16
+    container_name: bank_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bank_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: bank_app
+    restart: no
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/bank_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_LIQUIBASE_CHANGE_LOG: classpath:db/migration/db.changelog-master.yaml
+      JWT_SECRET: your-very-strong-jwt-secret-key
+      CARD_ENCRYPTION_KEY: your-32-symbol-secret-key-123456
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:
