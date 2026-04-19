@@ -35,7 +35,7 @@ public class User implements UserDetails {
     private String surname;
 
     @Column(name = "password", nullable = false)
-    private String passwordHash;
+    private String password;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false)
@@ -51,10 +51,9 @@ public class User implements UserDetails {
     }
 
 
-
     @Override
     public String getPassword() {
-        return passwordHash;
+        return password;
     }
 
     @Override

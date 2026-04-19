@@ -3,6 +3,7 @@ package by.danefka.bankcards.service.impl;
 import by.danefka.bankcards.dto.auth.LoginRequest;
 import by.danefka.bankcards.dto.auth.LoginResponse;
 import by.danefka.bankcards.dto.auth.RefreshRequest;
+import by.danefka.bankcards.exception.exceptions.InvalidCredentialsException;
 import by.danefka.bankcards.security.jwt.JwtService;
 import by.danefka.bankcards.service.AuthService;
 import lombok.RequiredArgsConstructor;
@@ -20,12 +21,17 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public LoginResponse login(LoginRequest request) {
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        request.getUsername(),
-                        request.getPassword()
-                )
-        );
+        try {
+            authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(
+                            request.getUsername(),
+                            request.getPassword()
+                    )
+            );
+
+        } catch (Exception e) {
+            throw new InvalidCredentialsException("Invalid username or password");
+        }
 
         return jwtService.generateAuthToken(request.getUsername());
     }
